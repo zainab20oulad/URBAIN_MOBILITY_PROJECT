@@ -1,0 +1,53 @@
+{
+  "generated_at": "2026-05-18T21:28:44.875062+00:00",
+  "completeness": {
+    "overall": "FAIL",
+    "issue_count": 4,
+    "issues": [
+      "[COUNT] enriched_traffic: empty (0 docs)",
+      "[COUNT] enriched_bikes: empty (0 docs)",
+      "[COUNT] enriched_parking: empty (0 docs)",
+      "[LABEL] traffic_data: imbalanced"
+    ]
+  },
+  "bias": {
+    "overall": "FAIL",
+    "issue_count": 6,
+    "issues": [
+      "[TEMPORAL_BIAS] traffic_data: skewed hour/day distribution",
+      "[TEMPORAL_BIAS] bike_data: skewed hour/day distribution",
+      "[TEMPORAL_BIAS] parking_data: skewed hour/day distribution",
+      "[LABEL_IMBALANCE] traffic_data: minority class 11.85%",
+      "[WEATHER] weather_data: missing conditions ['rain', 'fog', 'snow', 'wind']",
+      "[WEATHER] traffic_data_weather_field: missing conditions ['rain', 'fog', 'snow', 'wind']"
+    ]
+  },
+  "noise": {
+    "overall": "FAIL",
+    "issue_count": 4,
+    "issues": [
+      "[DUPLICATE] traffic_data: 24 dup groups",
+      "[OUTLIER] weather_data: 2 flagged features",
+      "[CATEGORICAL] weather_data: invalid categorical values",
+      "[LABEL] bike_data: 68.7% label mismatches"
+    ]
+  },
+  "overall": "FAIL",
+  "total_issues": 14,
+  "all_issues": [
+    "[COMPLETENESS] [COUNT] enriched_traffic: empty (0 docs)",
+    "[COMPLETENESS] [COUNT] enriched_bikes: empty (0 docs)",
+    "[COMPLETENESS] [COUNT] enriched_parking: empty (0 docs)",
+    "[COMPLETENESS] [LABEL] traffic_data: imbalanced",
+    "[BIAS] [TEMPORAL_BIAS] traffic_data: skewed hour/day distribution",
+    "[BIAS] [TEMPORAL_BIAS] bike_data: skewed hour/day distribution",
+    "[BIAS] [TEMPORAL_BIAS] parking_data: skewed hour/day distribution",
+    "[BIAS] [LABEL_IMBALANCE] traffic_data: minority class 11.85%",
+    "[BIAS] [WEATHER] weather_data: missing conditions ['rain', 'fog', 'snow', 'wind']",
+    "[BIAS] [WEATHER] traffic_data_weather_field: missing conditions ['rain', 'fog', 'snow', 'wind']",
+    "[NOISE] [DUPLICATE] traffic_data: 24 dup groups",
+    "[NOISE] [OUTLIER] weather_data: 2 flagged features",
+    "[NOISE] [CATEGORICAL] weather_data: invalid categorical values",
+    "[NOISE] [LABEL] bike_data: 68.7% label mismatches"
+  ]
+}

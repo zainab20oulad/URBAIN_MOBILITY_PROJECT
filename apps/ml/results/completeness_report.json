@@ -1,0 +1,444 @@
+{
+  "generated_at": "2026-05-19T12:54:16.536990+00:00",
+  "collection_counts": {
+    "traffic_data": {
+      "count": 6298,
+      "min_required": 500,
+      "status": "ok"
+    },
+    "bike_data": {
+      "count": 5300,
+      "min_required": 500,
+      "status": "ok"
+    },
+    "parking_data": {
+      "count": 2120,
+      "min_required": 200,
+      "status": "ok"
+    },
+    "weather_data": {
+      "count": 192,
+      "min_required": 0,
+      "status": "ok"
+    },
+    "incidents_data": {
+      "count": 1258,
+      "min_required": 0,
+      "status": "ok"
+    }
+  },
+  "field_completeness": {
+    "traffic_data": {
+      "sampled": 1000,
+      "fields": {
+        "event_id": {
+          "present_pct": 100.0,
+          "null_pct": 0.0,
+          "status": "ok"
+        },
+        "zone_id": {
+          "present_pct": 100.0,
+          "null_pct": 0.0,
+          "status": "ok",
+          "ml_critical": true
+        },
+        "timestamp": {
+          "present_pct": 100.0,
+          "null_pct": 0.0,
+          "status": "ok"
+        },
+        "traffic_volume": {
+          "present_pct": 100.0,
+          "null_pct": 0.0,
+          "status": "ok",
+          "ml_critical": true
+        },
+        "avg_speed_kmh": {
+          "present_pct": 100.0,
+          "null_pct": 0.0,
+          "status": "ok",
+          "ml_critical": true
+        },
+        "jam_factor": {
+          "present_pct": 100.0,
+          "null_pct": 0.0,
+          "status": "ok"
+        },
+        "capacity": {
+          "present_pct": 100.0,
+          "null_pct": 0.0,
+          "status": "ok",
+          "ml_critical": true
+        },
+        "label": {
+          "present_pct": 100.0,
+          "null_pct": 0.0,
+          "status": "ok",
+          "ml_critical": true
+        },
+        "weather_condition": {
+          "present_pct": 100.0,
+          "null_pct": 0.0,
+          "status": "ok"
+        },
+        "incident_active": {
+          "present_pct": 100.0,
+          "null_pct": 0.0,
+          "status": "ok"
+        }
+      },
+      "completeness_score": 100.0
+    },
+    "bike_data": {
+      "sampled": 1000,
+      "fields": {
+        "event_id": {
+          "present_pct": 100.0,
+          "null_pct": 0.0,
+          "status": "ok"
+        },
+        "station_id": {
+          "present_pct": 100.0,
+          "null_pct": 0.0,
+          "status": "ok"
+        },
+        "timestamp": {
+          "present_pct": 100.0,
+          "null_pct": 0.0,
+          "status": "ok"
+        },
+        "capacity": {
+          "present_pct": 100.0,
+          "null_pct": 0.0,
+          "status": "ok",
+          "ml_critical": true
+        },
+        "available_bikes": {
+          "present_pct": 100.0,
+          "null_pct": 0.0,
+          "status": "ok"
+        },
+        "available_docks": {
+          "present_pct": 100.0,
+          "null_pct": 0.0,
+          "status": "ok"
+        },
+        "inflow_per_hour": {
+          "present_pct": 100.0,
+          "null_pct": 0.0,
+          "status": "ok",
+          "ml_critical": true
+        },
+        "outflow_per_hour": {
+          "present_pct": 100.0,
+          "null_pct": 0.0,
+          "status": "ok",
+          "ml_critical": true
+        },
+        "station_zone": {
+          "present_pct": 100.0,
+          "null_pct": 0.0,
+          "status": "ok",
+          "ml_critical": true
+        },
+        "lat": {
+          "present_pct": 100.0,
+          "null_pct": 0.0,
+          "status": "ok"
+        },
+        "lon": {
+          "present_pct": 100.0,
+          "null_pct": 0.0,
+          "status": "ok"
+        },
+        "availability_ratio": {
+          "present_pct": 100.0,
+          "null_pct": 0.0,
+          "status": "ok"
+        },
+        "label": {
+          "present_pct": 100.0,
+          "null_pct": 0.0,
+          "status": "ok",
+          "ml_critical": true
+        }
+      },
+      "completeness_score": 100.0
+    },
+    "parking_data": {
+      "sampled": 1000,
+      "fields": {
+        "event_id": {
+          "present_pct": 100.0,
+          "null_pct": 0.0,
+          "status": "ok"
+        },
+        "zone_id": {
+          "present_pct": 100.0,
+          "null_pct": 0.0,
+          "status": "ok"
+        },
+        "timestamp": {
+          "present_pct": 100.0,
+          "null_pct": 0.0,
+          "status": "ok"
+        },
+        "zone_type": {
+          "present_pct": 100.0,
+          "null_pct": 0.0,
+          "status": "ok",
+          "ml_critical": true
+        },
+        "capacity": {
+          "present_pct": 100.0,
+          "null_pct": 0.0,
+          "status": "ok",
+          "ml_critical": true
+        },
+        "occupied_spaces": {
+          "present_pct": 100.0,
+          "null_pct": 0.0,
+          "status": "ok"
+        },
+        "occupancy_rate": {
+          "present_pct": 100.0,
+          "null_pct": 0.0,
+          "status": "ok",
+          "ml_critical": true
+        },
+        "lat": {
+          "present_pct": 100.0,
+          "null_pct": 0.0,
+          "status": "ok"
+        },
+        "lon": {
+          "present_pct": 100.0,
+          "null_pct": 0.0,
+          "status": "ok"
+        },
+        "label": {
+          "present_pct": 100.0,
+          "null_pct": 0.0,
+          "status": "ok",
+          "ml_critical": true
+        }
+      },
+      "completeness_score": 100.0
+    },
+    "weather_data": {
+      "sampled": 192,
+      "fields": {
+        "event_id": {
+          "present_pct": 100.0,
+          "null_pct": 0.0,
+          "status": "ok"
+        },
+        "city": {
+          "present_pct": 100.0,
+          "null_pct": 0.0,
+          "status": "ok"
+        },
+        "timestamp": {
+          "present_pct": 100.0,
+          "null_pct": 0.0,
+          "status": "ok"
+        },
+        "temperature_celsius": {
+          "present_pct": 100.0,
+          "null_pct": 0.0,
+          "status": "ok"
+        },
+        "humidity_percent": {
+          "present_pct": 100.0,
+          "null_pct": 0.0,
+          "status": "ok"
+        },
+        "wind_speed_kmh": {
+          "present_pct": 100.0,
+          "null_pct": 0.0,
+          "status": "ok"
+        },
+        "condition": {
+          "present_pct": 100.0,
+          "null_pct": 0.0,
+          "status": "ok"
+        },
+        "precip_mm_per_hour": {
+          "present_pct": 100.0,
+          "null_pct": 0.0,
+          "status": "ok"
+        },
+        "visibility_km": {
+          "present_pct": 100.0,
+          "null_pct": 0.0,
+          "status": "ok"
+        }
+      },
+      "completeness_score": 100.0
+    },
+    "incidents_data": {
+      "sampled": 1000,
+      "fields": {
+        "event_id": {
+          "present_pct": 100.0,
+          "null_pct": 0.0,
+          "status": "ok"
+        },
+        "incident_id": {
+          "present_pct": 100.0,
+          "null_pct": 0.0,
+          "status": "ok"
+        },
+        "zone_id": {
+          "present_pct": 100.0,
+          "null_pct": 0.0,
+          "status": "ok"
+        },
+        "road_id": {
+          "present_pct": 100.0,
+          "null_pct": 0.0,
+          "status": "ok"
+        },
+        "incident_type": {
+          "present_pct": 100.0,
+          "null_pct": 0.0,
+          "status": "ok"
+        },
+        "severity": {
+          "present_pct": 100.0,
+          "null_pct": 0.0,
+          "status": "ok"
+        },
+        "nlp_severity": {
+          "present_pct": 100.0,
+          "null_pct": 0.0,
+          "status": "ok"
+        },
+        "description": {
+          "present_pct": 100.0,
+          "null_pct": 0.0,
+          "status": "ok"
+        },
+        "processed_at": {
+          "present_pct": 100.0,
+          "null_pct": 0.0,
+          "status": "ok"
+        }
+      },
+      "completeness_score": 100.0
+    }
+  },
+  "temporal_gaps": {
+    "traffic_data": {
+      "doc_count_in_window": 2518,
+      "max_gap_minutes": 18.11,
+      "gaps_above_threshold": 1,
+      "threshold_minutes": 10,
+      "status": "gap_detected"
+    },
+    "bike_data": {
+      "doc_count_in_window": 2100,
+      "max_gap_minutes": 1.0,
+      "gaps_above_threshold": 0,
+      "threshold_minutes": 10,
+      "status": "ok"
+    },
+    "parking_data": {
+      "doc_count_in_window": 840,
+      "max_gap_minutes": 1.0,
+      "gaps_above_threshold": 0,
+      "threshold_minutes": 10,
+      "status": "ok"
+    },
+    "weather_data": {
+      "doc_count_in_window": 75,
+      "max_gap_minutes": 1.67,
+      "gaps_above_threshold": 0,
+      "threshold_minutes": 10,
+      "status": "ok"
+    }
+  },
+  "label_distribution": {
+    "traffic_data": {
+      "distribution": {
+        "fluide": {
+          "count": 796,
+          "pct": 12.64
+        },
+        "congestionn\u00e9": {
+          "count": 5502,
+          "pct": 87.36
+        }
+      },
+      "total": 6298,
+      "min_class_pct": 12.64,
+      "missing_classes": [],
+      "status": "imbalanced"
+    },
+    "bike_data": {
+      "distribution": {
+        "disponible": {
+          "count": 1440,
+          "pct": 27.17
+        },
+        "satur\u00e9e": {
+          "count": 3860,
+          "pct": 72.83
+        }
+      },
+      "total": 5300,
+      "min_class_pct": 27.17,
+      "missing_classes": [],
+      "status": "ok"
+    },
+    "parking_data": {
+      "distribution": {
+        "disponible": {
+          "count": 1484,
+          "pct": 70.0
+        },
+        "satur\u00e9": {
+          "count": 636,
+          "pct": 30.0
+        }
+      },
+      "total": 2120,
+      "min_class_pct": 30.0,
+      "missing_classes": [],
+      "status": "ok"
+    }
+  },
+  "recency": {
+    "traffic_data": {
+      "last_record": "2026-05-19T12:54:09.324000",
+      "age_minutes": 0.1,
+      "max_age_minutes": 15,
+      "status": "ok"
+    },
+    "bike_data": {
+      "last_record": "2026-05-19T12:53:53.744000",
+      "age_minutes": 0.4,
+      "max_age_minutes": 15,
+      "status": "ok"
+    },
+    "parking_data": {
+      "last_record": "2026-05-19T12:53:52.983000",
+      "age_minutes": 0.4,
+      "max_age_minutes": 15,
+      "status": "ok"
+    },
+    "weather_data": {
+      "last_record": "2026-05-19T12:53:12.170000",
+      "age_minutes": 1.1,
+      "max_age_minutes": 15,
+      "status": "ok"
+    }
+  },
+  "summary": {
+    "overall": "FAIL",
+    "issue_count": 1,
+    "issues": [
+      "[LABEL] traffic_data: imbalanced"
+    ]
+  }
+}

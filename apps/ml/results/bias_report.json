@@ -1,0 +1,752 @@
+{
+  "generated_at": "2026-05-19T12:54:17.425890+00:00",
+  "zone_bias": {
+    "traffic_data": {
+      "zone_counts": {
+        "2": 400,
+        "3": 400,
+        "1": 400,
+        "5": 400,
+        "4": 400
+      },
+      "max_deviation_from_uniform": 0.0,
+      "gini_score": 0.8,
+      "zone_label_distribution": {
+        "1": {
+          "congestionn\u00e9": 342,
+          "fluide": 58
+        },
+        "2": {
+          "congestionn\u00e9": 348,
+          "fluide": 52
+        },
+        "3": {
+          "congestionn\u00e9": 344,
+          "fluide": 56
+        },
+        "4": {
+          "congestionn\u00e9": 352,
+          "fluide": 48
+        },
+        "5": {
+          "congestionn\u00e9": 350,
+          "fluide": 50
+        }
+      },
+      "status": "ok"
+    },
+    "parking_data": {
+      "zone_counts": {
+        "2": 100,
+        "3": 100,
+        "9": 100,
+        "16": 100,
+        "4": 100,
+        "6": 100,
+        "10": 100,
+        "12": 100,
+        "13": 100,
+        "14": 100,
+        "18": 100,
+        "19": 100,
+        "20": 100,
+        "1": 100,
+        "5": 100,
+        "7": 100,
+        "8": 100,
+        "11": 100,
+        "15": 100,
+        "17": 100
+      },
+      "max_deviation_from_uniform": 0.0,
+      "gini_score": 0.95,
+      "zone_label_distribution": {
+        "1": {
+          "disponible": 100
+        },
+        "2": {
+          "disponible": 100
+        },
+        "3": {
+          "satur\u00e9": 100
+        },
+        "4": {
+          "disponible": 100
+        },
+        "5": {
+          "disponible": 100
+        },
+        "6": {
+          "satur\u00e9": 100
+        },
+        "7": {
+          "disponible": 100
+        },
+        "8": {
+          "disponible": 100
+        },
+        "9": {
+          "satur\u00e9": 100
+        },
+        "10": {
+          "disponible": 100
+        },
+        "11": {
+          "disponible": 100
+        },
+        "12": {
+          "satur\u00e9": 100
+        },
+        "13": {
+          "disponible": 100
+        },
+        "14": {
+          "disponible": 100
+        },
+        "15": {
+          "satur\u00e9": 100
+        },
+        "16": {
+          "disponible": 100
+        },
+        "17": {
+          "disponible": 100
+        },
+        "18": {
+          "satur\u00e9": 100
+        },
+        "19": {
+          "disponible": 100
+        },
+        "20": {
+          "disponible": 100
+        }
+      },
+      "status": "ok"
+    },
+    "bike_data": {
+      "zone_counts": {
+        "4": 468,
+        "3": 440,
+        "5": 400,
+        "2": 384,
+        "1": 308
+      },
+      "max_deviation_from_uniform": 0.23,
+      "gini_score": 0.7963,
+      "zone_label_distribution": {
+        "1": {
+          "satur\u00e9e": 251,
+          "disponible": 57
+        },
+        "2": {
+          "satur\u00e9e": 314,
+          "disponible": 70
+        },
+        "3": {
+          "satur\u00e9e": 351,
+          "disponible": 89
+        },
+        "4": {
+          "satur\u00e9e": 371,
+          "disponible": 97
+        },
+        "5": {
+          "satur\u00e9e": 318,
+          "disponible": 82
+        }
+      },
+      "status": "ok"
+    }
+  },
+  "temporal_bias": {
+    "traffic_data": {
+      "hour_distribution": {
+        "9": 820,
+        "10": 1180
+      },
+      "dow_distribution": {
+        "1": 2000
+      },
+      "hour_coverage_pct": 8.3,
+      "dow_coverage_pct": 14.3,
+      "hour_max_deviation": 0.18,
+      "dow_max_deviation": 0.0,
+      "peak_label_dist": {
+        "congestionn\u00e9": 702,
+        "fluide": 118
+      },
+      "offpeak_label_dist": {
+        "congestionn\u00e9": 1034,
+        "fluide": 146
+      },
+      "status": "biased"
+    },
+    "bike_data": {
+      "hour_distribution": {
+        "9": 700,
+        "10": 1100,
+        "11": 200
+      },
+      "dow_distribution": {
+        "1": 2000
+      },
+      "hour_coverage_pct": 12.5,
+      "dow_coverage_pct": 14.3,
+      "hour_max_deviation": 0.7,
+      "dow_max_deviation": 0.0,
+      "peak_label_dist": {
+        "satur\u00e9e": 700
+      },
+      "offpeak_label_dist": {
+        "satur\u00e9e": 905,
+        "disponible": 395
+      },
+      "status": "biased"
+    },
+    "parking_data": {
+      "hour_distribution": {
+        "9": 280,
+        "10": 440,
+        "11": 560,
+        "12": 720
+      },
+      "dow_distribution": {
+        "1": 2000
+      },
+      "hour_coverage_pct": 16.7,
+      "dow_coverage_pct": 14.3,
+      "hour_max_deviation": 0.44,
+      "dow_max_deviation": 0.0,
+      "peak_label_dist": {
+        "disponible": 196,
+        "satur\u00e9": 84
+      },
+      "offpeak_label_dist": {
+        "disponible": 1204,
+        "satur\u00e9": 516
+      },
+      "status": "biased"
+    }
+  },
+  "label_imbalance": {
+    "traffic_data": {
+      "global_distribution": {
+        "congestionn\u00e9": 1736,
+        "fluide": 264
+      },
+      "global_pct": {
+        "congestionn\u00e9": 86.8,
+        "fluide": 13.2
+      },
+      "minority_class_pct": 13.2,
+      "threshold_pct": 15.0,
+      "zone_imbalance": {
+        "1": {
+          "dist": {
+            "congestionn\u00e9": 342,
+            "fluide": 58
+          },
+          "pct": {
+            "congestionn\u00e9": 85.5,
+            "fluide": 14.5
+          },
+          "status": "imbalanced"
+        },
+        "2": {
+          "dist": {
+            "congestionn\u00e9": 348,
+            "fluide": 52
+          },
+          "pct": {
+            "congestionn\u00e9": 87.0,
+            "fluide": 13.0
+          },
+          "status": "imbalanced"
+        },
+        "3": {
+          "dist": {
+            "congestionn\u00e9": 344,
+            "fluide": 56
+          },
+          "pct": {
+            "congestionn\u00e9": 86.0,
+            "fluide": 14.0
+          },
+          "status": "imbalanced"
+        },
+        "4": {
+          "dist": {
+            "congestionn\u00e9": 352,
+            "fluide": 48
+          },
+          "pct": {
+            "congestionn\u00e9": 88.0,
+            "fluide": 12.0
+          },
+          "status": "imbalanced"
+        },
+        "5": {
+          "dist": {
+            "congestionn\u00e9": 350,
+            "fluide": 50
+          },
+          "pct": {
+            "congestionn\u00e9": 87.5,
+            "fluide": 12.5
+          },
+          "status": "imbalanced"
+        }
+      },
+      "status": "imbalanced"
+    },
+    "bike_data": {
+      "global_distribution": {
+        "satur\u00e9e": 1605,
+        "disponible": 395
+      },
+      "global_pct": {
+        "satur\u00e9e": 80.25,
+        "disponible": 19.75
+      },
+      "minority_class_pct": 19.75,
+      "threshold_pct": 15.0,
+      "zone_imbalance": {
+        "1": {
+          "dist": {
+            "satur\u00e9e": 251,
+            "disponible": 57
+          },
+          "pct": {
+            "satur\u00e9e": 81.5,
+            "disponible": 18.5
+          },
+          "status": "ok"
+        },
+        "2": {
+          "dist": {
+            "satur\u00e9e": 314,
+            "disponible": 70
+          },
+          "pct": {
+            "satur\u00e9e": 81.8,
+            "disponible": 18.2
+          },
+          "status": "ok"
+        },
+        "3": {
+          "dist": {
+            "satur\u00e9e": 351,
+            "disponible": 89
+          },
+          "pct": {
+            "satur\u00e9e": 79.8,
+            "disponible": 20.2
+          },
+          "status": "ok"
+        },
+        "4": {
+          "dist": {
+            "satur\u00e9e": 371,
+            "disponible": 97
+          },
+          "pct": {
+            "satur\u00e9e": 79.3,
+            "disponible": 20.7
+          },
+          "status": "ok"
+        },
+        "5": {
+          "dist": {
+            "satur\u00e9e": 318,
+            "disponible": 82
+          },
+          "pct": {
+            "satur\u00e9e": 79.5,
+            "disponible": 20.5
+          },
+          "status": "ok"
+        }
+      },
+      "status": "ok"
+    },
+    "parking_data": {
+      "global_distribution": {
+        "disponible": 1400,
+        "satur\u00e9": 600
+      },
+      "global_pct": {
+        "disponible": 70.0,
+        "satur\u00e9": 30.0
+      },
+      "minority_class_pct": 30.0,
+      "threshold_pct": 15.0,
+      "zone_imbalance": {
+        "1": {
+          "dist": {
+            "disponible": 100
+          },
+          "pct": {
+            "disponible": 100.0
+          },
+          "status": "ok"
+        },
+        "2": {
+          "dist": {
+            "disponible": 100
+          },
+          "pct": {
+            "disponible": 100.0
+          },
+          "status": "ok"
+        },
+        "3": {
+          "dist": {
+            "satur\u00e9": 100
+          },
+          "pct": {
+            "satur\u00e9": 100.0
+          },
+          "status": "ok"
+        },
+        "4": {
+          "dist": {
+            "disponible": 100
+          },
+          "pct": {
+            "disponible": 100.0
+          },
+          "status": "ok"
+        },
+        "5": {
+          "dist": {
+            "disponible": 100
+          },
+          "pct": {
+            "disponible": 100.0
+          },
+          "status": "ok"
+        },
+        "6": {
+          "dist": {
+            "satur\u00e9": 100
+          },
+          "pct": {
+            "satur\u00e9": 100.0
+          },
+          "status": "ok"
+        },
+        "7": {
+          "dist": {
+            "disponible": 100
+          },
+          "pct": {
+            "disponible": 100.0
+          },
+          "status": "ok"
+        },
+        "8": {
+          "dist": {
+            "disponible": 100
+          },
+          "pct": {
+            "disponible": 100.0
+          },
+          "status": "ok"
+        },
+        "9": {
+          "dist": {
+            "satur\u00e9": 100
+          },
+          "pct": {
+            "satur\u00e9": 100.0
+          },
+          "status": "ok"
+        },
+        "10": {
+          "dist": {
+            "disponible": 100
+          },
+          "pct": {
+            "disponible": 100.0
+          },
+          "status": "ok"
+        },
+        "11": {
+          "dist": {
+            "disponible": 100
+          },
+          "pct": {
+            "disponible": 100.0
+          },
+          "status": "ok"
+        },
+        "12": {
+          "dist": {
+            "satur\u00e9": 100
+          },
+          "pct": {
+            "satur\u00e9": 100.0
+          },
+          "status": "ok"
+        },
+        "13": {
+          "dist": {
+            "disponible": 100
+          },
+          "pct": {
+            "disponible": 100.0
+          },
+          "status": "ok"
+        },
+        "14": {
+          "dist": {
+            "disponible": 100
+          },
+          "pct": {
+            "disponible": 100.0
+          },
+          "status": "ok"
+        },
+        "15": {
+          "dist": {
+            "satur\u00e9": 100
+          },
+          "pct": {
+            "satur\u00e9": 100.0
+          },
+          "status": "ok"
+        },
+        "16": {
+          "dist": {
+            "disponible": 100
+          },
+          "pct": {
+            "disponible": 100.0
+          },
+          "status": "ok"
+        },
+        "17": {
+          "dist": {
+            "disponible": 100
+          },
+          "pct": {
+            "disponible": 100.0
+          },
+          "status": "ok"
+        },
+        "18": {
+          "dist": {
+            "satur\u00e9": 100
+          },
+          "pct": {
+            "satur\u00e9": 100.0
+          },
+          "status": "ok"
+        },
+        "19": {
+          "dist": {
+            "disponible": 100
+          },
+          "pct": {
+            "disponible": 100.0
+          },
+          "status": "ok"
+        },
+        "20": {
+          "dist": {
+            "disponible": 100
+          },
+          "pct": {
+            "disponible": 100.0
+          },
+          "status": "ok"
+        }
+      },
+      "status": "ok"
+    }
+  },
+  "weather_coverage": {
+    "weather_data": {
+      "found_conditions": [
+        "clear",
+        "cloudy",
+        "rainy",
+        "stormy"
+      ],
+      "expected_conditions": [
+        "clear",
+        "rain",
+        "fog",
+        "snow",
+        "wind"
+      ],
+      "missing_conditions": [
+        "rain",
+        "fog",
+        "snow",
+        "wind"
+      ],
+      "coverage_pct": 20.0,
+      "status": "incomplete_coverage"
+    },
+    "traffic_data_weather_field": {
+      "found_conditions": [
+        "clear"
+      ],
+      "missing_conditions": [
+        "rain",
+        "fog",
+        "snow",
+        "wind"
+      ],
+      "coverage_pct": 20.0,
+      "status": "incomplete_coverage"
+    }
+  },
+  "feature_distributions": {
+    "traffic_data": {
+      "features": {
+        "traffic_volume": {
+          "count": 2000,
+          "mean": 1438.56,
+          "std": 187.3775,
+          "min": 1054.0,
+          "p25": 1289.0,
+          "p75": 1577.0,
+          "max": 1885.0
+        },
+        "avg_speed_kmh": {
+          "count": 2000,
+          "mean": 50.0345,
+          "std": 2.8675,
+          "min": 45.01,
+          "p25": 47.51,
+          "p75": 52.455,
+          "max": 54.99
+        },
+        "jam_factor": {
+          "count": 2000,
+          "mean": 0.9001,
+          "std": 0.1292,
+          "min": 0.6,
+          "p25": 0.8008,
+          "p75": 1.0,
+          "max": 1.0
+        },
+        "capacity": {
+          "count": 2000,
+          "mean": 1439.4065,
+          "std": 84.8403,
+          "min": 1296.0,
+          "p25": 1365.0,
+          "p75": 1513.0,
+          "max": 1583.0
+        }
+      }
+    },
+    "bike_data": {
+      "features": {
+        "available_bikes": {
+          "count": 2000,
+          "mean": 6.613,
+          "std": 4.7151,
+          "min": 0.0,
+          "p25": 0.0,
+          "p75": 10.0,
+          "max": 16.0
+        },
+        "inflow_per_hour": {
+          "count": 2000,
+          "mean": 65.3685,
+          "std": 11.6543,
+          "min": 38.0,
+          "p25": 57.0,
+          "p75": 74.0,
+          "max": 101.0
+        },
+        "outflow_per_hour": {
+          "count": 2000,
+          "mean": 93.5765,
+          "std": 42.0255,
+          "min": 41.0,
+          "p25": 61.0,
+          "p75": 132.0,
+          "max": 205.0
+        },
+        "availability_ratio": {
+          "count": 2000,
+          "mean": 0.3268,
+          "std": 0.2264,
+          "min": 0.0,
+          "p25": 0.0,
+          "p75": 0.5,
+          "max": 0.7333
+        }
+      }
+    },
+    "parking_data": {
+      "features": {
+        "occupancy_rate": {
+          "count": 2000,
+          "mean": 0.705,
+          "std": 0.1783,
+          "min": 0.521,
+          "p25": 0.574,
+          "p75": 0.964,
+          "max": 0.98
+        },
+        "capacity": {
+          "count": 2000,
+          "mean": 49.296,
+          "std": 5.5369,
+          "min": 40.0,
+          "p25": 45.0,
+          "p75": 54.0,
+          "max": 60.0
+        },
+        "occupied_spaces": {
+          "count": 2000,
+          "mean": 34.7515,
+          "std": 9.5862,
+          "min": 21.0,
+          "p25": 27.0,
+          "p75": 43.0,
+          "max": 57.0
+        }
+      }
+    }
+  },
+  "nlp_bias": {
+    "original_severity_dist": {
+      "minor": 759,
+      "moderate": 377,
+      "severe": 123
+    },
+    "nlp_severity_dist": {
+      "minor": 758,
+      "moderate": 378,
+      "severe": 123
+    },
+    "incident_type_dist": {
+      "collision": 513,
+      "breakdown": 374,
+      "obstacle": 248,
+      "roadworks": 124
+    },
+    "severity_agreement_pct": 99.76,
+    "status": "ok"
+  },
+  "summary": {
+    "overall": "FAIL",
+    "issue_count": 6,
+    "issues": [
+      "[TEMPORAL_BIAS] traffic_data: skewed hour/day distribution",
+      "[TEMPORAL_BIAS] bike_data: skewed hour/day distribution",
+      "[TEMPORAL_BIAS] parking_data: skewed hour/day distribution",
+      "[LABEL_IMBALANCE] traffic_data: minority class 13.2%",
+      "[WEATHER] weather_data: missing conditions ['rain', 'fog', 'snow', 'wind']",
+      "[WEATHER] traffic_data_weather_field: missing conditions ['rain', 'fog', 'snow', 'wind']"
+    ]
+  }
+}

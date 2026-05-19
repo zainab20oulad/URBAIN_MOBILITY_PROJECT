@@ -1,0 +1,340 @@
+{
+  "generated_at": "2026-05-19T12:54:18.475280+00:00",
+  "duplicates": {
+    "traffic_data": {
+      "total_docs": 6298,
+      "duplicate_event_id_groups": 13,
+      "duplicate_rate_pct": 0.206,
+      "status": "warning"
+    },
+    "bike_data": {
+      "total_docs": 5300,
+      "duplicate_event_id_groups": 0,
+      "duplicate_rate_pct": 0.0,
+      "status": "ok"
+    },
+    "parking_data": {
+      "total_docs": 2120,
+      "duplicate_event_id_groups": 0,
+      "duplicate_rate_pct": 0.0,
+      "status": "ok"
+    },
+    "weather_data": {
+      "total_docs": 192,
+      "duplicate_event_id_groups": 0,
+      "duplicate_rate_pct": 0.0,
+      "status": "ok"
+    },
+    "incidents_data": {
+      "total_docs": 1259,
+      "duplicate_event_id_groups": 1,
+      "duplicate_rate_pct": 0.079,
+      "status": "warning"
+    }
+  },
+  "domain_constraints": {
+    "traffic_data": {
+      "sampled": 2000,
+      "violations": {},
+      "total_violation_fields": 0,
+      "status": "ok"
+    },
+    "bike_data": {
+      "sampled": 2000,
+      "violations": {},
+      "total_violation_fields": 0,
+      "status": "ok"
+    },
+    "parking_data": {
+      "sampled": 2000,
+      "violations": {},
+      "total_violation_fields": 0,
+      "status": "ok"
+    },
+    "weather_data": {
+      "sampled": 192,
+      "violations": {},
+      "total_violation_fields": 0,
+      "status": "ok"
+    }
+  },
+  "outliers": {
+    "traffic_data": {
+      "sampled": 2000,
+      "features": {
+        "traffic_volume": {
+          "iqr_outliers": 0,
+          "zscore_outliers": 0,
+          "outlier_pct": 0.0,
+          "iqr_bounds": [
+            425.0,
+            2441.0
+          ],
+          "status": "ok"
+        },
+        "avg_speed_kmh": {
+          "iqr_outliers": 0,
+          "zscore_outliers": 0,
+          "outlier_pct": 0.0,
+          "iqr_bounds": [
+            32.67,
+            67.29
+          ],
+          "status": "ok"
+        },
+        "jam_factor": {
+          "iqr_outliers": 0,
+          "zscore_outliers": 0,
+          "outlier_pct": 0.0,
+          "iqr_bounds": [
+            0.2,
+            1.6
+          ],
+          "status": "ok"
+        }
+      },
+      "flagged_features": 0,
+      "status": "ok"
+    },
+    "bike_data": {
+      "sampled": 2000,
+      "features": {
+        "available_bikes": {
+          "iqr_outliers": 0,
+          "zscore_outliers": 0,
+          "outlier_pct": 0.0,
+          "iqr_bounds": [
+            -30.0,
+            40.0
+          ],
+          "status": "ok"
+        },
+        "inflow_per_hour": {
+          "iqr_outliers": 0,
+          "zscore_outliers": 0,
+          "outlier_pct": 0.0,
+          "iqr_bounds": [
+            6.0,
+            125.0
+          ],
+          "status": "ok"
+        },
+        "outflow_per_hour": {
+          "iqr_outliers": 0,
+          "zscore_outliers": 0,
+          "outlier_pct": 0.0,
+          "iqr_bounds": [
+            -152.0,
+            345.0
+          ],
+          "status": "ok"
+        }
+      },
+      "flagged_features": 0,
+      "status": "ok"
+    },
+    "parking_data": {
+      "sampled": 2000,
+      "features": {
+        "occupancy_rate": {
+          "iqr_outliers": 0,
+          "zscore_outliers": 0,
+          "outlier_pct": 0.0,
+          "iqr_bounds": [
+            -0.6,
+            2.13
+          ],
+          "status": "ok"
+        },
+        "occupied_spaces": {
+          "iqr_outliers": 0,
+          "zscore_outliers": 0,
+          "outlier_pct": 0.0,
+          "iqr_bounds": [
+            -21.0,
+            91.0
+          ],
+          "status": "ok"
+        }
+      },
+      "flagged_features": 0,
+      "status": "ok"
+    },
+    "weather_data": {
+      "sampled": 192,
+      "features": {
+        "temperature_celsius": {
+          "iqr_outliers": 0,
+          "zscore_outliers": 0,
+          "outlier_pct": 0.0,
+          "iqr_bounds": [
+            -19.64,
+            61.77
+          ],
+          "status": "ok"
+        },
+        "humidity_percent": {
+          "iqr_outliers": 0,
+          "zscore_outliers": 0,
+          "outlier_pct": 0.0,
+          "iqr_bounds": [
+            -41.0,
+            156.75
+          ],
+          "status": "ok"
+        },
+        "wind_speed_kmh": {
+          "iqr_outliers": 11,
+          "zscore_outliers": 6,
+          "outlier_pct": 5.73,
+          "iqr_bounds": [
+            -6.84,
+            20.36
+          ],
+          "status": "critical"
+        }
+      },
+      "flagged_features": 1,
+      "status": "outliers_detected"
+    }
+  },
+  "stuck_sensors": {
+    "traffic_data": {
+      "stuck_fields": {},
+      "status": "ok"
+    },
+    "bike_data": {
+      "stuck_fields": {},
+      "status": "ok"
+    },
+    "parking_data": {
+      "stuck_fields": {},
+      "status": "ok"
+    },
+    "weather_data": {
+      "stuck_fields": {},
+      "status": "ok"
+    }
+  },
+  "categorical_validity": {
+    "traffic_data": {
+      "fields": {
+        "weather_condition": {
+          "found_values": [
+            "clear"
+          ],
+          "invalid_values": [],
+          "invalid_count": 0,
+          "status": "ok"
+        }
+      },
+      "status": "ok"
+    },
+    "bike_data": {
+      "fields": {
+        "weather_condition": {
+          "found_values": [
+            "clear"
+          ],
+          "invalid_values": [],
+          "invalid_count": 0,
+          "status": "ok"
+        }
+      },
+      "status": "ok"
+    },
+    "parking_data": {
+      "fields": {
+        "zone_type": {
+          "found_values": [
+            "commercial",
+            "residential"
+          ],
+          "invalid_values": [],
+          "invalid_count": 0,
+          "status": "ok"
+        }
+      },
+      "status": "ok"
+    },
+    "weather_data": {
+      "fields": {
+        "condition": {
+          "found_values": [
+            "clear",
+            "cloudy",
+            "rainy",
+            "stormy"
+          ],
+          "invalid_values": [
+            "cloudy",
+            "rainy",
+            "stormy"
+          ],
+          "invalid_count": 47,
+          "status": "invalid_values"
+        }
+      },
+      "status": "violations_found"
+    },
+    "incidents_data": {
+      "fields": {
+        "severity": {
+          "found_values": [
+            "minor",
+            "moderate",
+            "severe"
+          ],
+          "invalid_values": [],
+          "invalid_count": 0,
+          "status": "ok"
+        },
+        "nlp_severity": {
+          "found_values": [
+            "minor",
+            "moderate",
+            "severe"
+          ],
+          "invalid_values": [],
+          "invalid_count": 0,
+          "status": "ok"
+        }
+      },
+      "status": "ok"
+    }
+  },
+  "label_consistency": {
+    "traffic_data": {
+      "checked": 2000,
+      "mismatches": 0,
+      "mismatch_pct": 0.0,
+      "rule": "label=congestionn\u00e9 when jam_factor >= 0.7",
+      "status": "ok"
+    },
+    "bike_data": {
+      "checked": 2000,
+      "mismatches": 943,
+      "mismatch_pct": 47.15,
+      "rule": "label=satur\u00e9e when availability_ratio <= 0.2",
+      "status": "critical"
+    },
+    "parking_data": {
+      "checked": 2000,
+      "mismatches": 0,
+      "mismatch_pct": 0.0,
+      "rule": "label=satur\u00e9 when occupancy_rate >= 0.85",
+      "status": "ok"
+    }
+  },
+  "summary": {
+    "overall": "FAIL",
+    "issue_count": 5,
+    "issues": [
+      "[DUPLICATE] traffic_data: 13 dup groups",
+      "[DUPLICATE] incidents_data: 1 dup groups",
+      "[OUTLIER] weather_data: 1 flagged features",
+      "[CATEGORICAL] weather_data: invalid categorical values",
+      "[LABEL] bike_data: 47.15% label mismatches"
+    ]
+  }
+}

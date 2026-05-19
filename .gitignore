@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+venv/
+.venv/
+
+# Environment
+.env
+
+# Logs
+*.log
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker
+data/
+mongo-data/
+kafka-data/
+
+# Spark
+metastore_db/
+
+# Big files
+*.parquet
+*.csv
+
+# Jupyter
+.ipynb_checkpoints/

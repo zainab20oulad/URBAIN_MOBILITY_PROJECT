@@ -1,0 +1,496 @@
+# ================================================================================
+#   MOBILITÉ URBAINE INTELLIGENTE — docker-compose.distributed.yml
+#   MODE FULLY-DISTRIBUTED : 3 brokers Kafka (KRaft), RF=3, MIN_ISR=2.
+#                            4 Spark workers, MongoDB ReplicaSet (RF=3).
+#   Run : docker compose -f docker-compose.distributed.yml --env-file .env up -d
+#   Stop: docker compose -f docker-compose.distributed.yml --env-file .env down
+# ================================================================================
+
+name: urban-mobility-distributed
+
+services:
+
+  # ── Kafka Broker 1 ─────────────────────────────────────────────────────────
+  kafka1:
+    image: confluentinc/cp-kafka:7.5.0
+    container_name: kafka1-dist
+    restart: on-failure
+    ports:
+      - "9092:9092"
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://0.0.0.0:9092,PLAINTEXT_INTERNAL://0.0.0.0:29092,CONTROLLER://0.0.0.0:9093
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://localhost:9092,PLAINTEXT_INTERNAL://kafka1:29092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,PLAINTEXT_INTERNAL:PLAINTEXT,CONTROLLER:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT_INTERNAL
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka1:9093,2@kafka2:9093,3@kafka3:9093
+      KAFKA_LOG_DIRS: /var/lib/kafka/data
+      CLUSTER_ID: ${KAFKA_CLUSTER_ID}
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 3
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 3
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 2
+      KAFKA_DEFAULT_REPLICATION_FACTOR: 3
+      KAFKA_MIN_INSYNC_REPLICAS: 2
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "false"
+    volumes:
+      - kafka1-dist-data:/var/lib/kafka/data
+    healthcheck:
+      test: ["CMD-SHELL", "kafka-topics --bootstrap-server localhost:9092 --list 2>/dev/null | head -1 || exit 1"]
+      interval: 30s
+      timeout: 30s
+      retries: 10
+      start_period: 60s
+    networks:
+      - urban-net
+
+  # ── Kafka Broker 2 ─────────────────────────────────────────────────────────
+  kafka2:
+    image: confluentinc/cp-kafka:7.5.0
+    container_name: kafka2-dist
+    restart: on-failure
+    ports:
+      - "9094:9092"
+    depends_on:
+      kafka1:
+        condition: service_started
+    environment:
+      KAFKA_NODE_ID: 2
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://0.0.0.0:9092,PLAINTEXT_INTERNAL://0.0.0.0:29092,CONTROLLER://0.0.0.0:9093
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://localhost:9094,PLAINTEXT_INTERNAL://kafka2:29092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,PLAINTEXT_INTERNAL:PLAINTEXT,CONTROLLER:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT_INTERNAL
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka1:9093,2@kafka2:9093,3@kafka3:9093
+      KAFKA_LOG_DIRS: /var/lib/kafka/data
+      CLUSTER_ID: ${KAFKA_CLUSTER_ID}
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 3
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 3
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 2
+      KAFKA_DEFAULT_REPLICATION_FACTOR: 3
+      KAFKA_MIN_INSYNC_REPLICAS: 2
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "false"
+    volumes:
+      - kafka2-dist-data:/var/lib/kafka/data
+    healthcheck:
+      test: ["CMD-SHELL", "kafka-topics --bootstrap-server localhost:9092 --list 2>/dev/null | head -1 || exit 1"]
+      interval: 30s
+      timeout: 30s
+      retries: 10
+      start_period: 60s
+    networks:
+      - urban-net
+
+  # ── Kafka Broker 3 ─────────────────────────────────────────────────────────
+  kafka3:
+    image: confluentinc/cp-kafka:7.5.0
+    container_name: kafka3-dist
+    restart: on-failure
+    ports:
+      - "9096:9092"
+    depends_on:
+      kafka2:
+        condition: service_started
+    environment:
+      KAFKA_NODE_ID: 3
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://0.0.0.0:9092,PLAINTEXT_INTERNAL://0.0.0.0:29092,CONTROLLER://0.0.0.0:9093
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://localhost:9096,PLAINTEXT_INTERNAL://kafka3:29092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,PLAINTEXT_INTERNAL:PLAINTEXT,CONTROLLER:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT_INTERNAL
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka1:9093,2@kafka2:9093,3@kafka3:9093
+      KAFKA_LOG_DIRS: /var/lib/kafka/data
+      CLUSTER_ID: ${KAFKA_CLUSTER_ID}
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 3
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 3
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 2
+      KAFKA_DEFAULT_REPLICATION_FACTOR: 3
+      KAFKA_MIN_INSYNC_REPLICAS: 2
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "false"
+    volumes:
+      - kafka3-dist-data:/var/lib/kafka/data
+    healthcheck:
+      test: ["CMD-SHELL", "kafka-topics --bootstrap-server localhost:9092 --list 2>/dev/null | head -1 || exit 1"]
+      interval: 30s
+      timeout: 30s
+      retries: 10
+      start_period: 60s
+    networks:
+      - urban-net
+
+  # ── Kafka Init ─────────────────────────────────────────────────────────────
+  kafka-init:
+    image: confluentinc/cp-kafka:7.5.0
+    container_name: kafka-init-dist
+    restart: "no"
+    depends_on:
+      kafka1:
+        condition: service_healthy
+      kafka2:
+        condition: service_healthy
+      kafka3:
+        condition: service_healthy
+    entrypoint: ["/bin/bash", "-c",
+      "kafka-topics --bootstrap-server kafka1:29092 --create --if-not-exists --topic smart-mobility-traffic   --partitions 3 --replication-factor 3 &&
+       kafka-topics --bootstrap-server kafka1:29092 --create --if-not-exists --topic smart-mobility-bikes     --partitions 3 --replication-factor 3 &&
+       kafka-topics --bootstrap-server kafka1:29092 --create --if-not-exists --topic smart-mobility-parking   --partitions 3 --replication-factor 3 &&
+       kafka-topics --bootstrap-server kafka1:29092 --create --if-not-exists --topic smart-mobility-weather   --partitions 1 --replication-factor 3 &&
+       kafka-topics --bootstrap-server kafka1:29092 --create --if-not-exists --topic smart-mobility-incidents --partitions 1 --replication-factor 3 &&
+       echo 'All 5 topics created with RF=3.'"]
+    networks:
+      - urban-net
+
+  # ── MongoDB Primary ────────────────────────────────────────────────────────
+  mongodb-primary:
+    image: mongo:7.0
+    container_name: mongodb-primary-dist
+    restart: on-failure
+    ports:
+      - "${MONGO_PORT:-27017}:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_USERNAME}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_PASSWORD}
+      MONGO_INITDB_DATABASE: ${MONGO_DB_NAME}
+    entrypoint:
+      - bash
+      - -c
+      - |
+        cp /etc/mongo/mongo-keyfile /tmp/mongo-keyfile &&
+        chmod 400 /tmp/mongo-keyfile &&
+        chown 999:999 /tmp/mongo-keyfile &&
+        exec docker-entrypoint.sh mongod --replSet rs0 --bind_ip_all --keyFile /tmp/mongo-keyfile
+    volumes:
+      - mongo-primary-dist-data:/data/db
+      - ./infrastructure/mongodb/init.js:/docker-entrypoint-initdb.d/init.js:ro
+      - ./infrastructure/mongodb/mongo-keyfile:/etc/mongo/mongo-keyfile:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mongosh -u $MONGO_USERNAME -p $MONGO_PASSWORD --authenticationDatabase admin --eval \"db.adminCommand('ping')\" --quiet"]
+      interval: 20s
+      timeout: 15s
+      retries: 15
+      start_period: 120s
+    networks:
+      - urban-net
+
+  # ── MongoDB Secondary 1 ────────────────────────────────────────────────────
+  mongodb-secondary1:
+    image: mongo:7.0
+    container_name: mongodb-secondary1-dist
+    restart: on-failure
+    entrypoint:
+      - bash
+      - -c
+      - |
+        cp /etc/mongo/mongo-keyfile /tmp/mongo-keyfile &&
+        chmod 400 /tmp/mongo-keyfile &&
+        chown 999:999 /tmp/mongo-keyfile &&
+        exec mongod --replSet rs0 --bind_ip_all --keyFile /tmp/mongo-keyfile
+    volumes:
+      - mongo-secondary1-dist-data:/data/db
+      - ./infrastructure/mongodb/mongo-keyfile:/etc/mongo/mongo-keyfile:ro
+    depends_on:
+      mongodb-primary:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "mongosh -u $MONGO_USERNAME -p $MONGO_PASSWORD --authenticationDatabase admin --eval \"db.adminCommand('ping')\" --quiet"]
+      interval: 20s
+      timeout: 15s
+      retries: 15
+      start_period: 120s
+    networks:
+      - urban-net
+
+  # ── MongoDB Secondary 2 ────────────────────────────────────────────────────
+  mongodb-secondary2:
+    image: mongo:7.0
+    container_name: mongodb-secondary2-dist
+    restart: on-failure
+    entrypoint:
+      - bash
+      - -c
+      - |
+        cp /etc/mongo/mongo-keyfile /tmp/mongo-keyfile &&
+        chmod 400 /tmp/mongo-keyfile &&
+        chown 999:999 /tmp/mongo-keyfile &&
+        exec mongod --replSet rs0 --bind_ip_all --keyFile /tmp/mongo-keyfile
+    volumes:
+      - mongo-secondary2-dist-data:/data/db
+      - ./infrastructure/mongodb/mongo-keyfile:/etc/mongo/mongo-keyfile:ro
+    depends_on:
+      mongodb-primary:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "mongosh -u $MONGO_USERNAME -p $MONGO_PASSWORD --authenticationDatabase admin --eval \"db.adminCommand('ping')\" --quiet"]
+      interval: 20s
+      timeout: 15s
+      retries: 15
+      start_period: 120s
+    networks:
+      - urban-net
+
+  # ── MongoDB ReplicaSet Init ────────────────────────────────────────────────
+  mongodb-init:
+    image: mongo:7.0
+    container_name: mongodb-init-dist
+    restart: "no"
+    depends_on:
+      mongodb-primary:
+        condition: service_healthy
+      mongodb-secondary1:
+        condition: service_healthy
+      mongodb-secondary2:
+        condition: service_healthy
+    entrypoint:
+      - bash
+      - -c
+      - |
+        echo 'Waiting 30s for all members to be reachable...'
+        sleep 30
+        mongosh --host mongodb-primary:27017 \
+          -u "$MONGO_USERNAME" -p "$MONGO_PASSWORD" \
+          --authenticationDatabase admin \
+          --eval '
+            try {
+              rs.initiate({
+                _id: "rs0",
+                members: [
+                  { _id: 0, host: "mongodb-primary:27017",   priority: 2 },
+                  { _id: 1, host: "mongodb-secondary1:27017", priority: 1 },
+                  { _id: 2, host: "mongodb-secondary2:27017", priority: 1 }
+                ]
+              });
+              print("ReplicaSet initiated.");
+            } catch(e) {
+              if (e.codeName === "AlreadyInitialized") {
+                print("Already initialized — skipping.");
+              } else { throw e; }
+            }
+          '
+    networks:
+      - urban-net
+
+  # ── Spark Master ───────────────────────────────────────────────────────────
+  spark-master:
+    image: apache/spark:3.5.0
+    container_name: spark-master-dist
+    restart: on-failure
+    user: root
+    command: ["/opt/spark/sbin/start-master.sh"]
+    environment:
+      SPARK_NO_DAEMONIZE: "true"
+      SPARK_MASTER_HOST: spark-master
+      MONGO_HOST: mongodb-primary
+      MONGO_USERNAME: ${MONGO_USERNAME}
+      MONGO_PASSWORD: ${MONGO_PASSWORD}
+      MONGO_PORT: ${MONGO_PORT:-27017}
+      MONGO_DB_NAME: ${MONGO_DB_NAME}
+    ports:
+      - "8080:8080"
+      - "7077:7077"
+    volumes:
+      - ./apps:/opt/spark-apps
+      - ./apps/spark-defaults.conf:/opt/spark/conf/spark-defaults.conf
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:8080 || exit 1"]
+      interval: 15s
+      timeout: 10s
+      retries: 5
+      start_period: 20s
+    networks:
+      - urban-net
+
+  # ── Spark Worker 1 ─────────────────────────────────────────────────────────
+  spark-worker-1:
+    image: apache/spark:3.5.0
+    container_name: spark-worker-1-dist
+    restart: on-failure
+    user: root
+    volumes:
+      - ./apps:/opt/spark-apps
+      - ./apps/spark-defaults.conf:/opt/spark/conf/spark-defaults.conf
+    command: ["/opt/spark/sbin/start-worker.sh", "spark://spark-master:7077"]
+    environment:
+      SPARK_NO_DAEMONIZE: "true"
+      SPARK_WORKER_MEMORY: ${SPARK_WORKER_MEMORY:-3g}
+      SPARK_WORKER_CORES: ${SPARK_WORKER_CORES:-2}
+      MONGO_HOST: mongodb-primary
+      MONGO_USERNAME: ${MONGO_USERNAME}
+      MONGO_PASSWORD: ${MONGO_PASSWORD}
+      MONGO_PORT: ${MONGO_PORT:-27017}
+      MONGO_DB_NAME: ${MONGO_DB_NAME}
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:8081 || exit 1"]
+      interval: 15s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+    depends_on:
+      spark-master:
+        condition: service_healthy
+    networks:
+      - urban-net
+
+  # ── Spark Worker 2 ─────────────────────────────────────────────────────────
+  spark-worker-2:
+    image: apache/spark:3.5.0
+    container_name: spark-worker-2-dist
+    restart: on-failure
+    user: root
+    volumes:
+      - ./apps:/opt/spark-apps
+      - ./apps/spark-defaults.conf:/opt/spark/conf/spark-defaults.conf
+    command: ["/opt/spark/sbin/start-worker.sh", "spark://spark-master:7077"]
+    environment:
+      SPARK_NO_DAEMONIZE: "true"
+      SPARK_WORKER_MEMORY: ${SPARK_WORKER_MEMORY:-3g}
+      SPARK_WORKER_CORES: ${SPARK_WORKER_CORES:-2}
+      MONGO_HOST: mongodb-primary
+      MONGO_USERNAME: ${MONGO_USERNAME}
+      MONGO_PASSWORD: ${MONGO_PASSWORD}
+      MONGO_PORT: ${MONGO_PORT:-27017}
+      MONGO_DB_NAME: ${MONGO_DB_NAME}
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:8081 || exit 1"]
+      interval: 15s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+    depends_on:
+      spark-master:
+        condition: service_healthy
+    networks:
+      - urban-net
+
+  # ── Spark Worker 3 ─────────────────────────────────────────────────────────
+  spark-worker-3:
+    image: apache/spark:3.5.0
+    container_name: spark-worker-3-dist
+    restart: on-failure
+    user: root
+    volumes:
+      - ./apps:/opt/spark-apps
+      - ./apps/spark-defaults.conf:/opt/spark/conf/spark-defaults.conf
+    command: ["/opt/spark/sbin/start-worker.sh", "spark://spark-master:7077"]
+    environment:
+      SPARK_NO_DAEMONIZE: "true"
+      SPARK_WORKER_MEMORY: ${SPARK_WORKER_MEMORY:-3g}
+      SPARK_WORKER_CORES: ${SPARK_WORKER_CORES:-2}
+      MONGO_HOST: mongodb-primary
+      MONGO_USERNAME: ${MONGO_USERNAME}
+      MONGO_PASSWORD: ${MONGO_PASSWORD}
+      MONGO_PORT: ${MONGO_PORT:-27017}
+      MONGO_DB_NAME: ${MONGO_DB_NAME}
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:8081 || exit 1"]
+      interval: 15s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+    depends_on:
+      spark-master:
+        condition: service_healthy
+    networks:
+      - urban-net
+
+  # ── Spark Worker 4 ─────────────────────────────────────────────────────────
+  spark-worker-4:
+    image: apache/spark:3.5.0
+    container_name: spark-worker-4-dist
+    restart: on-failure
+    user: root
+    volumes:
+      - ./apps:/opt/spark-apps
+      - ./apps/spark-defaults.conf:/opt/spark/conf/spark-defaults.conf
+    command: ["/opt/spark/sbin/start-worker.sh", "spark://spark-master:7077"]
+    environment:
+      SPARK_NO_DAEMONIZE: "true"
+      SPARK_WORKER_MEMORY: ${SPARK_WORKER_MEMORY:-3g}
+      SPARK_WORKER_CORES: ${SPARK_WORKER_CORES:-2}
+      MONGO_HOST: mongodb-primary
+      MONGO_USERNAME: ${MONGO_USERNAME}
+      MONGO_PASSWORD: ${MONGO_PASSWORD}
+      MONGO_PORT: ${MONGO_PORT:-27017}
+      MONGO_DB_NAME: ${MONGO_DB_NAME}
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:8081 || exit 1"]
+      interval: 15s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+    depends_on:
+      spark-master:
+        condition: service_healthy
+    networks:
+      - urban-net
+
+  # ── Dashboard ──────────────────────────────────────────────────────────────
+  dashboard:
+    build:
+      context: .
+      dockerfile: ./apps/dashboard/Dockerfile
+    container_name: dashboard-dist
+    restart: on-failure
+    ports:
+      - "${DASHBOARD_PORT:-8050}:8050"
+    environment:
+      MONGO_HOST: mongodb-primary
+      MONGO_PORT: ${MONGO_PORT:-27017}
+      MONGO_USERNAME: ${MONGO_USERNAME}
+      MONGO_PASSWORD: ${MONGO_PASSWORD}
+      MONGO_DB_NAME: ${MONGO_DB_NAME}
+      KAFKA_BOOTSTRAP: kafka1:29092,kafka2:29092,kafka3:29092
+    depends_on:
+      mongodb-primary:
+        condition: service_healthy
+      kafka1:
+        condition: service_healthy
+      kafka2:
+        condition: service_healthy
+      kafka3:
+        condition: service_healthy
+    networks:
+      - urban-net
+
+# ── Kafka UI ───────────────────────────────────────────────────────────────
+  kafka-ui:
+    image: provectuslabs/kafka-ui:latest
+    container_name: kafka-ui-dist
+    restart: on-failure
+    ports:
+      - "8090:8080"
+    environment:
+      KAFKA_CLUSTERS_0_NAME: urban-mobility-cluster
+      KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: kafka1:29092,kafka2:29092,kafka3:29092
+      KAFKA_CLUSTERS_0_READONLY: "false"
+    depends_on:
+      kafka1:
+        condition: service_healthy
+      kafka2:
+        condition: service_healthy
+      kafka3:
+        condition: service_healthy
+    networks:
+      - urban-net    
+networks:
+  urban-net:
+    driver: bridge
+
+volumes:
+  kafka1-dist-data:
+    driver: local
+  kafka2-dist-data:
+    driver: local
+  kafka3-dist-data:
+    driver: local
+  mongo-primary-dist-data:
+    driver: local
+  mongo-secondary1-dist-data:
+    driver: local
+  mongo-secondary2-dist-data:
+    driver: local
